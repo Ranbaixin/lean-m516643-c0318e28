@@ -1,0 +1,146 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Stability of a four-site Weber inequality near an antipodal pair",
+    "description": "For four unit vectors in a real inner product space with sum of norm 2p < 2, we prove a quadratic margin in a normalized vector inequality whenever a designated pair is opposite. For 0 < s ≤ p, we prove strict inequality throughout an explicit neighborhood of antipodality. Neither estimate requires a convex hull hypothesis.",
+    "authors": [
+      "Ranbaixin"
+    ],
+    "responsible_maintainers": [
+      "Ranbaixin"
+    ],
+    "license": "Apache-2.0"
+  },
+  "classification": {
+    "arxiv": [
+      "math.MG"
+    ],
+    "msc2020": [
+      "52A40",
+      "46C05"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Stability of a four-site Weber inequality near an antipodal pair",
+      "type": "original-proof",
+      "authors": [
+        "Ranbaixin"
+      ],
+      "relationship": "other",
+      "location": "README.md",
+      "note": "This repository is intended as the first public presentation of these results. Its README is the accompanying exposition. Earlier internal notes supplied the qualitative antipodal case and a weaker quadratic margin. This proof adapts those arguments to obtain a larger margin and a quantitative perturbation result. No theorem from the registered endpoint project is used."
+    },
+    {
+      "title": "Directional cocoercivity of a four-point Fermat–Weber functional",
+      "id": "https://mathoverflow.net/questions/516643",
+      "contributors": [
+        {
+          "name": "Paradox",
+          "role": "problem proposer"
+        }
+      ],
+      "type": "web discussion",
+      "relationship": "background",
+      "note": "The general question is not resolved by this project."
+    },
+    {
+      "title": "Math Stack Exchange 5153729",
+      "id": "https://math.stackexchange.com/questions/5153729",
+      "type": "web discussion",
+      "relationship": "background",
+      "note": "Cross-post of the geometric question."
+    },
+    {
+      "title": "The Dunkl–Williams inequality with n elements in normed linear spaces",
+      "authors": [
+        "Josip Pečarić",
+        "Rajna Rajić"
+      ],
+      "id": "https://files.ele-math.com/articles/mia-10-44.pdf",
+      "type": "paper",
+      "relationship": "background",
+      "note": "General normalization estimates, not a dependency of either target."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "PALOMAR-2026-12-23-000032",
+      "relationship": "other",
+      "location": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000032&version=1",
+      "note": "Version 1, Ranbaixin/four-point-weber at 5ce6e4c3fe9e27b7ef8ceaddb0006282b31584a1. The previous formalization proved the endpoint and a terminal interval under the original hypotheses. This project proves two full-segment estimates for restricted configurations without using that development."
+    }
+  ],
+  "status": {
+    "scope": "Two estimates for a restricted class of four unit vectors. The axis is a unit vector e, the sum is 2pe, and 0 ≤ s ≤ p < 1. For an opposite pair, the improvement in the coefficient of s² is min(4(1−p⁴),2p²). For 0 < s and 4(2+3p)‖z+w‖ < p(1−p) min(4(1−p⁴),2p²), the resulting norm is strictly below 2s. The unrestricted problem, the limiting sharpness claim and the example are outside the two targets.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "file": "Solution.lean",
+        "declaration": "FourPointWeber.antipodal_gap",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      },
+      {
+        "file": "Solution.lean",
+        "declaration": "FourPointWeber.near_antipodal",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json"
+      }
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "models": [
+          "gpt-6.3-astra (max)"
+        ],
+        "tool_setup": "Automated mathematical development, Lean authorship, compilation, and separate agent review.",
+        "prompting_notes": "The author was given existing project notes and a restricted target. A different agent was asked to reconstruct the argument and check the declarations against that target."
+      }
+    ],
+    "notes": "The statement, argument, Lean code, and exposition were prepared with AI assistance. Earlier project notes were also AI-assisted. The human role is project direction and control of publication decisions."
+  },
+  "fidelity": {
+    "divergences": "Two estimates for a restricted class of four unit vectors. The axis is a unit vector e, the sum is 2pe, and 0 ≤ s ≤ p < 1. For an opposite pair, the improvement in the coefficient of s² is min(4(1−p⁴),2p²). For 0 < s and 4(2+3p)‖z+w‖ < p(1−p) min(4(1−p⁴),2p²), the resulting norm is strictly below 2s. The unrestricted problem, the limiting sharpness claim and the example are outside the two targets. Only Solution.lean is the proof file. The separate Challenge.lean contains the intended statements with proof placeholders."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "The local comparison and six-kernel replay were performed on the exact declarations in this version. No independent human peer review is claimed."
+  },
+  "alignment": {
+    "namespace": "FourPointWeber",
+    "statements": [
+      {
+        "source": "README.md, first estimate, The comparison vector",
+        "lean": "FourPointWeber.antipodal_gap",
+        "module": "Solution",
+        "status": "proved"
+      },
+      {
+        "source": "README.md, second estimate, Full-segment stability",
+        "lean": "FourPointWeber.near_antipodal",
+        "module": "Solution",
+        "status": "proved"
+      }
+    ]
+  }
+}
